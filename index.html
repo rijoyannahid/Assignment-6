@@ -8,3 +8,157 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">SwiftCart</div>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-item active" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" class="nav-item" onclick="showPage('products')">Products</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="home-page">
+        <section class="hero">
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+                <h1>Best Collection For You</h1>
+                <p>Discover the latest trends in fashion, electronics, and more. Shop with confidence and style at SwiftCart.</p>
+                <button class="btn btn-primary" onclick="showPage('products')">Shop Now</button>
+            </div>
+        </section>
+
+        <section class="features container">
+            <div class="section-header">
+                <h2>Why Choose Us</h2>
+                <p>We provide the best shopping experience with top-notch services.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon-box"><i class="fas fa-truck"></i></div>
+                    <h3>Fast Delivery</h3>
+                    <p>Get your orders delivered to your doorstep quickly and efficiently.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box"><i class="fas fa-headset"></i></div>
+                    <h3>24/7 Support</h3>
+                    <p>Our support team is available around the clock to assist you.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Secure Payment</h3>
+                    <p>Experience safe and secure transactions with our encrypted payment systems.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box"><i class="fas fa-undo"></i></div>
+                    <h3>Easy Returns</h3>
+                    <p>Not satisfied? Return your products easily within 30 days.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="trending container">
+            <div class="section-header">
+                <h2>Trending Now</h2>
+            </div>
+            <div id="trending-grid" class="product-grid">
+                <div class="loading">Loading Trending Items...</div>
+            </div>
+        </section>
+    </main>
+
+    <main id="product-page" style="display: none;">
+        <section class="container products-section">
+            <div class="section-header">
+                <h2>Our Products</h2>
+            </div>
+            
+            <div id="category-filters" class="filters">
+                <button class="filter-btn active" onclick="filterProducts('all')">All</button>
+                </div>
+
+            <div id="all-products-grid" class="product-grid">
+                <div class="loading">Loading Products...</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-col">
+                <h3>SwiftCart</h3>
+                <p>Your one-stop shop for all your fashion and lifestyle needs. Quality products, fast delivery, and excellent support.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#" onclick="showPage('home')">Home</a></li>
+                    <li><a href="#" onclick="showPage('products')">Products</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Subscribe to our Newsletter</h4>
+                <p>The latest news, articles, and resources, sent to your inbox weekly.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="button" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SwiftCart, Inc. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modal-img" src="" alt="Product Image">
+                </div>
+                <div class="modal-details">
+                    <h2 id="modal-title">Product Title</h2>
+                    <span id="modal-category" class="category-badge">Category</span>
+                    <div class="rating-stars" id="modal-rating"></div>
+                    <p id="modal-price" class="price">$0.00</p>
+                    <p id="modal-desc">Description goes here...</p>
+                    <button class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
